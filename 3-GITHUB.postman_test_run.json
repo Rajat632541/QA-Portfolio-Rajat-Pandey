@@ -1,0 +1,224 @@
+{
+	"id": "92ee9f43-c235-487d-899c-c40f906ef4be",
+	"name": "3-GITHUB",
+	"timestamp": "2025-09-14T08:25:20.243Z",
+	"collection_id": "46919032-de9b9725-79d3-493f-a77b-01fbc58a2940",
+	"folder_id": 0,
+	"environment_id": "46919032-29cd95b4-e497-490d-bdcc-b27e6341e670",
+	"totalPass": 17,
+	"delay": "1500",
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-09-14T08:25:09.005Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "2728e86a-3a4d-4813-a23c-7efa9a591fb5",
+			"name": "CREATE A REPOSITORY FOR A USER",
+			"url": "https://api.github.com/user/repos",
+			"time": 1297,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code is 201": true,
+				"Response time is less than 1500ms": true,
+				"Owner name is present in body": true,
+				"Status code name should be created": true,
+				"Repo name should be present": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is less than 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Owner name is present in body": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Status code name should be created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Repo name should be present": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1297
+			],
+			"allTests": [
+				{
+					"Status code is 201": true,
+					"Response time is less than 1500ms": true,
+					"Owner name is present in body": true,
+					"Status code name should be created": true,
+					"Repo name should be present": true
+				}
+			]
+		},
+		{
+			"id": "d3d431f6-974e-4e05-8643-2e5901a13d68",
+			"name": "GET A REPOSITORY",
+			"url": "https://api.github.com/repos/Rajat632541/NEW_REPO12",
+			"time": 1020,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response time is less than 1500ms ": true,
+				"owner name is present": true,
+				"Status code name should be ok": true,
+				"Owner name should be present": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is less than 1500ms ": {
+					"pass": 1,
+					"fail": 0
+				},
+				"owner name is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Status code name should be ok": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Owner name should be present": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1020
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response time is less than 1500ms ": true,
+					"owner name is present": true,
+					"Status code name should be ok": true,
+					"Owner name should be present": true
+				}
+			]
+		},
+		{
+			"id": "f499a933-8bfc-4be7-8a2e-8e672bce23f4",
+			"name": "Update a repository",
+			"url": "https://api.github.com/repos/Rajat632541/NEW_REPO12",
+			"time": 1226,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response time is less than 1500ms": true,
+				"owner name is present in body": true,
+				"Status code name should be ok": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is less than 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"owner name is present in body": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Status code name should be ok": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1226
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response time is less than 1500ms": true,
+					"owner name is present in body": true,
+					"Status code name should be ok": true
+				}
+			]
+		},
+		{
+			"id": "cf583073-4628-4b9c-a748-197879ebdfb3",
+			"name": "Delete a repository",
+			"url": "https://api.github.com/repos/Rajat632541/UPDATED_REPO39",
+			"time": 868,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Status code is 204": true,
+				"Response time is less than 1500ms": true,
+				"Status code name should be no content": true
+			},
+			"testPassFailCounts": {
+				"Status code is 204": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is less than 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Status code name should be no content": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				868
+			],
+			"allTests": [
+				{
+					"Status code is 204": true,
+					"Response time is less than 1500ms": true,
+					"Status code name should be no content": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 4411,
+	"collection": {
+		"requests": [
+			{
+				"id": "2728e86a-3a4d-4813-a23c-7efa9a591fb5",
+				"method": "POST"
+			},
+			{
+				"id": "d3d431f6-974e-4e05-8643-2e5901a13d68",
+				"method": "GET"
+			},
+			{
+				"id": "f499a933-8bfc-4be7-8a2e-8e672bce23f4",
+				"method": "PATCH"
+			},
+			{
+				"id": "cf583073-4628-4b9c-a748-197879ebdfb3",
+				"method": "DELETE"
+			}
+		]
+	}
+}

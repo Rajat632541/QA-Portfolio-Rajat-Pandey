@@ -1,0 +1,290 @@
+{
+	"info": {
+		"_postman_id": "de9b9725-79d3-493f-a77b-01fbc58a2940",
+		"name": "3-GITHUB",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46919032"
+	},
+	"item": [
+		{
+			"name": "CREATE A REPOSITORY FOR A USER",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 1500ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1500);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Owner name is present in body\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"Rajat632541\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code name should be created\", function () {\r",
+							"    pm.response.to.have.status(\"Created\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Repo name should be present\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.name).to.eql(pm.environment.get(\"RANDOM_NAME\"));\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let x = Math.floor((Math.random() * 100) + 1);\r",
+							"\r",
+							"pm.environment.set(\"RANDOM_NAME\", \"NEW_REPO\"+x);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{BEARER TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"{{RANDOM_NAME}}\",\r\n     \"description\":\"I created this repository through API\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE URL}}/user/repos",
+					"host": [
+						"{{BASE URL}}"
+					],
+					"path": [
+						"user",
+						"repos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET A REPOSITORY",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 1500ms \", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1500);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"owner name is present\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"Rajat632541\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code name should be ok\", function () {\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Owner name should be present\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.owner.login).to.eql(\"Rajat632541\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"packages": {},
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{BEARER TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE URL}}/repos/{{OWNER NAME}}/{{RANDOM_NAME}}",
+					"host": [
+						"{{BASE URL}}"
+					],
+					"path": [
+						"repos",
+						"{{OWNER NAME}}",
+						"{{RANDOM_NAME}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update a repository",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 1500ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1500);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"owner name is present in body\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"Rajat632541\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code name should be ok\", function () {\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let y = Math.floor((Math.random() * 100) + 1);\r",
+							"\r",
+							"pm.environment.set(\"UPDATED_NAME\", \"UPDATED_REPO\"+y);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{BEARER TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"{{UPDATED_NAME}}\",\r\n     \"description\":\"I UPDATED THIS REPO THROUGH API\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE URL}}/repos/{{OWNER NAME}}/{{RANDOM_NAME}}",
+					"host": [
+						"{{BASE URL}}"
+					],
+					"path": [
+						"repos",
+						"{{OWNER NAME}}",
+						"{{RANDOM_NAME}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete a repository",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"    pm.response.to.have.status(204);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 1500ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1500);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code name should be no content\", function () {\r",
+							"    pm.response.to.have.status(\"No Content\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{BEARER TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{BASE URL}}/repos/{{OWNER NAME}}/{{UPDATED_NAME}}",
+					"host": [
+						"{{BASE URL}}"
+					],
+					"path": [
+						"repos",
+						"{{OWNER NAME}}",
+						"{{UPDATED_NAME}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
